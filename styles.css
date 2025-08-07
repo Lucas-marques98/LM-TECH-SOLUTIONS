@@ -463,3 +463,58 @@
         .github-btn {
             background-color: #333;
         }
+
+        /* Animação do robô */
+@keyframes robotBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.logo i {
+    margin-right: 10px;
+    color: var(--accent);
+    transition: all 0.3s ease;
+    /* Adicione esta linha para garantir que a animação funcione */
+    transform: translateZ(0);
+}
+
+/* Adicione hover também para interatividade */
+.logo i:hover {
+    animation: robotBounce 0.5s ease;
+    color: #ff6b6b;
+}
+
+/* Efeito Hero */
+.hero {
+    background-position: center 50%;
+    background-size: 100%;
+    transition: background-position 0.6s cubic-bezier(0.33, 1, 0.68, 1),
+                background-size 0.8s cubic-bezier(0.33, 1, 0.68, 1);
+    will-change: background-position, background-size;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.hero::before {
+    transition: opacity 0.8s ease-out;
+}
+
+.hero-content {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.2s ease-out, 
+                transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+/* Melhorias na responsividade */
+@media (max-width: 768px) {
+    .hero {
+        background-attachment: scroll !important;
+        background-position: center !important;
+    }
+}
